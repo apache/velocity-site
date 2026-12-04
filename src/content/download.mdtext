@@ -51,15 +51,16 @@ Here are the Apache Velocity PGP [KEYS](https://www.apache.org/dist/velocity/KEY
 
 These releases are considered stable and suitable for production.
 
-### Velocity Engine 2.4.1
+### Velocity Engine 2.5
 
-Be sure to check the [release notes](https://www.apache.org/dist/velocity/engine/2.4.1/release-notes.html) and the [dependencies](https://velocity.apache.org/engine/2.4.1/dependencies.html).
+Be sure to check the [release notes](https://www.apache.org/dist/velocity/engine/2.5/release-notes.html) and the [dependencies](https://velocity.apache.org/engine/2.5/dependencies.html).
 
 #### Modules
 
 + `velocity-engine-core`, the core templating engine
 + `velocity-engine-scripting`, the JSR223 scripting engine
-+ `spring-velocity-support`, Spring framework integration support classes of the engine
++ `spring-velocity-support`, Spring 6.x/7.x framework integration support classes of the engine
++ `spring5-velocity-support`, Spring 5.x framework integration support classes of the engine
 + `velocity-engine-examples`, a zip file of simple examples for the engine
 + `velocity-custom-parser-example`, a `pom.xml` example demonstrating parser customization
 
@@ -68,10 +69,25 @@ Be sure to check the [release notes](https://www.apache.org/dist/velocity/engine
     <dependency>
       <groupId>org.apache.velocity</groupId>
       <artifactId>velocity-engine-core</artifactId>
-      <version>2.4.1</version>
+      <version>2.5</version>
     </dependency>
 
-Replace `velocity-engine-core` with `velocity-engine-scripting` to include the scripting engine, or with `spring-velocity-support` to include the Spring integration support. Both will include `velocity-engine-core` as a dependency.
+Replace `velocity-engine-core` with `velocity-engine-scripting` to include the scripting engine, or with `spring-velocity-support` or `spring5-velocity-support` to include the Spring integration support. All three will include `velocity-engine-core` as a dependency.
+
+#### Source release
+
+<table class="smalltable">
+  <thead>
+  </thead>
+  <tbody>
+    <tr>
+      <th>velocity-engine</th>
+      <td><a href="[preferred]/velocity/engine/2.5/velocity-engine-parent-2.5-source-release.zip">velocity-engine-parent-2.5-source-release.zip</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-parent-2.5-source-release.zip.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-parent-2.5-source-release.zip.sha256">SHA256</a>]</td>
+    </tr>
+  </tbody>
+</table>
 
 #### Binaries
 
@@ -81,21 +97,27 @@ Replace `velocity-engine-core` with `velocity-engine-scripting` to include the s
   <tbody>
     <tr>
       <th>velocity-engine-core</th>
-      <td><a href="[preferred]/velocity/engine/2.4.1/velocity-engine-core-2.4.1.jar">velocity-engine-core-2.4.1.jar</a></td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-core-2.4.1.jar.asc">PGP</a>]</td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-core-2.4.1.jar.sha256">SHA256</a>]</td>
+      <td><a href="[preferred]/velocity/engine/2.5/velocity-engine-core-2.5.jar">velocity-engine-core-2.5.jar</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-core-2.5.jar.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-core-2.5.jar.sha256">SHA256</a>]</td>
     </tr>
     <tr>
       <th>velocity-engine-scripting</th>
-      <td><a href="[preferred]/velocity/engine/2.4.1/velocity-engine-scripting-2.4.1.jar">velocity-engine-scripting-2.4.1.jar</a></td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-scripting-2.4.1.jar.asc">PGP</a>]</td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-scripting-2.4.1.jar.sha256">SHA256</a>]</td>
+      <td><a href="[preferred]/velocity/engine/2.5/velocity-engine-scripting-2.5.jar">velocity-engine-scripting-2.5.jar</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-scripting-2.5.jar.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-scripting-2.5.jar.sha256">SHA256</a>]</td>
     </tr>
     <tr>
       <th>spring-velocity-support</th>
-      <td><a href="[preferred]/velocity/engine/2.4.1/spring-velocity-support-2.4.1.jar">spring-velocity-support-2.4.1.jar</a></td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/spring-velocity-support-2.4.1.jar.asc">PGP</a>]</td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/spring-velocity-support-2.4.1.jar.sha256">SHA256</a>]</td>
+      <td><a href="[preferred]/velocity/engine/2.5/spring-velocity-support-2.5.jar">spring-velocity-support-2.5.jar</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/spring-velocity-support-2.5.jar.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/spring-velocity-support-2.5.jar.sha256">SHA256</a>]</td>
+    </tr>
+    <tr>
+      <th>spring5-velocity-support</th>
+      <td><a href="[preferred]/velocity/engine/2.5/spring5-velocity-support-2.5.jar">spring5-velocity-support-2.5.jar</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/spring5-velocity-support-2.5.jar.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/spring5-velocity-support-2.5.jar.sha256">SHA256</a>]</td>
     </tr>
   </tbody>
 </table>
@@ -108,27 +130,33 @@ Replace `velocity-engine-core` with `velocity-engine-scripting` to include the s
   <tbody>
     <tr>
       <th>velocity-engine-core</th>
-      <td><a href="[preferred]/velocity/engine/2.4.1/velocity-engine-core-2.4.1.pom">velocity-engine-core-2.4.1.pom</a></td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-core-2.4.1.pom.asc">PGP</a>]</td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-core-2.4.1.pom.sha256">SHA256</a>]</td>
+      <td><a href="[preferred]/velocity/engine/2.5/velocity-engine-core-2.5.pom">velocity-engine-core-2.5.pom</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-core-2.5.pom.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-core-2.5.pom.sha256">SHA256</a>]</td>
     </tr>
     <tr>
       <th>velocity-engine-scripting</th>
-      <td><a href="[preferred]/velocity/engine/2.4.1/velocity-engine-scripting-2.4.1.pom">velocity-engine-scripting-2.4.1.pom</a></td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-scripting-2.4.1.pom.asc">PGP</a>]</td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-scripting-2.4.1.pom.sha256">SHA256</a>]</td>
+      <td><a href="[preferred]/velocity/engine/2.5/velocity-engine-scripting-2.5.pom">velocity-engine-scripting-2.5.pom</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-scripting-2.5.pom.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-scripting-2.5.pom.sha256">SHA256</a>]</td>
     </tr>
     <tr>
       <th>spring-velocity-support</th>
-      <td><a href="[preferred]/velocity/engine/2.4.1/spring-velocity-support-2.4.1.pom">spring-velocity-support-2.4.1.pom</a></td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/spring-velocity-support-2.4.1.pom.asc">PGP</a>]</td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/spring-velocity-support-2.4.1.pom.sha256">SHA256</a>]</td>
+      <td><a href="[preferred]/velocity/engine/2.5/spring-velocity-support-2.5.pom">spring-velocity-support-2.5.pom</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/spring-velocity-support-2.5.pom.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/spring-velocity-support-2.5.pom.sha256">SHA256</a>]</td>
+    </tr>
+    <tr>
+      <th>spring5-velocity-support</th>
+      <td><a href="[preferred]/velocity/engine/2.5/spring5-velocity-support-2.5.pom">spring5-velocity-support-2.5.pom</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/spring5-velocity-support-2.5.pom.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/spring5-velocity-support-2.5.pom.sha256">SHA256</a>]</td>
     </tr>
     <tr>
       <th>velocity-custom-parser-example</th>
-      <td><a href="[preferred]/velocity/engine/2.4.1/velocity-custom-parser-example-2.4.1.pom">velocity-engine-scripting-2.4.1.pom</a></td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-custom-parser-example-2.4.1.pom.asc">PGP</a>]</td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-custom-parser-example-2.4.1.pom.sha256">SHA256</a>]</td>
+      <td><a href="[preferred]/velocity/engine/2.5/velocity-custom-parser-example-2.5.pom">velocity-custom-parser-example-2.5.pom</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-custom-parser-example-2.5.pom.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-custom-parser-example-2.5.pom.sha256">SHA256</a>]</td>
     </tr>
   </tbody>
 </table>
@@ -141,21 +169,27 @@ Replace `velocity-engine-core` with `velocity-engine-scripting` to include the s
   <tbody>
     <tr>
       <th>velocity-engine-core</th>
-      <td><a href="[preferred]/velocity/engine/2.4.1/velocity-engine-core-2.4.1-javadoc.jar">velocity-engine-core-2.4.1-javadoc.jar</a></td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-core-2.4.1-javadoc.jar.asc">PGP</a>]</td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-core-2.4.1-javadoc.jar.sha256">SHA256</a>]</td>
+      <td><a href="[preferred]/velocity/engine/2.5/velocity-engine-core-2.5-javadoc.jar">velocity-engine-core-2.5-javadoc.jar</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-core-2.5-javadoc.jar.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-core-2.5-javadoc.jar.sha256">SHA256</a>]</td>
     </tr>
     <tr>
       <th>velocity-engine-scripting</th>
-      <td><a href="[preferred]/velocity/engine/2.4.1/velocity-engine-scripting-2.4.1-javadoc.jar">velocity-engine-scripting-2.4.1-javadoc.jar</a></td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-scripting-2.4.1-javadoc.jar.asc">PGP</a>]</td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-scripting-2.4.1-javadoc.jar.sha256">SHA256</a>]</td>
+      <td><a href="[preferred]/velocity/engine/2.5/velocity-engine-scripting-2.5-javadoc.jar">velocity-engine-scripting-2.5-javadoc.jar</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-scripting-2.5-javadoc.jar.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-scripting-2.5-javadoc.jar.sha256">SHA256</a>]</td>
     </tr>
     <tr>
       <th>spring-velocity-support</th>
-      <td><a href="[preferred]/velocity/engine/2.4.1/spring-velocity-support-2.4.1-javadoc.jar">spring-velocity-support-2.4.1-javadoc.jar</a></td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/spring-velocity-support-2.4.1-javadoc.jar.asc">PGP</a>]</td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/spring-velocity-support-2.4.1-javadoc.jar.sha256">SHA256</a>]</td>
+      <td><a href="[preferred]/velocity/engine/2.5/spring-velocity-support-2.5-javadoc.jar">spring-velocity-support-2.5-javadoc.jar</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/spring-velocity-support-2.5-javadoc.jar.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/spring-velocity-support-2.5-javadoc.jar.sha256">SHA256</a>]</td>
+    </tr>
+    <tr>
+      <th>spring5-velocity-support</th>
+      <td><a href="[preferred]/velocity/engine/2.5/spring5-velocity-support-2.5-javadoc.jar">spring5-velocity-support-2.5-javadoc.jar</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/spring5-velocity-support-2.5-javadoc.jar.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/spring5-velocity-support-2.5-javadoc.jar.sha256">SHA256</a>]</td>
     </tr>
   </tbody>
 </table>
@@ -168,21 +202,27 @@ Replace `velocity-engine-core` with `velocity-engine-scripting` to include the s
   <tbody>
     <tr>
       <th>velocity-engine-core</th>
-      <td><a href="[preferred]/velocity/engine/2.4.1/velocity-engine-core-2.4.1-sources.jar">velocity-engine-core-2.4.1-sources.jar</a></td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-core-2.4.1-sources.jar.asc">PGP</a>]</td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-core-2.4.1-sources.jar.sha256">SHA256</a>]</td>
+      <td><a href="[preferred]/velocity/engine/2.5/velocity-engine-core-2.5-sources.jar">velocity-engine-core-2.5-sources.jar</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-core-2.5-sources.jar.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-core-2.5-sources.jar.sha256">SHA256</a>]</td>
     </tr>
     <tr>
       <th>velocity-engine-scripting</th>
-      <td><a href="[preferred]/velocity/engine/2.4.1/velocity-engine-scripting-2.4.1-sources.jar">velocity-engine-scripting-2.4.1-sources.jar</a></td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-scripting-2.4.1-sources.jar.asc">PGP</a>]</td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-scripting-2.4.1-sources.jar.sha256">SHA256</a>]</td>
+      <td><a href="[preferred]/velocity/engine/2.5/velocity-engine-scripting-2.5-sources.jar">velocity-engine-scripting-2.5-sources.jar</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-scripting-2.5-sources.jar.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-scripting-2.5-sources.jar.sha256">SHA256</a>]</td>
     </tr>
     <tr>
       <th>spring-velocity-support</th>
-      <td><a href="[preferred]/velocity/engine/2.4.1/spring-velocity-support-2.4.1-sources.jar">spring-velocity-support-2.4.1-sources.jar</a></td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/spring-velocity-support-2.4.1-sources.jar.asc">PGP</a>]</td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/spring-velocity-support-2.4.1-sources.jar.sha256">SHA256</a>]</td>
+      <td><a href="[preferred]/velocity/engine/2.5/spring-velocity-support-2.5-sources.jar">spring-velocity-support-2.5-sources.jar</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/spring-velocity-support-2.5-sources.jar.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/spring-velocity-support-2.5-sources.jar.sha256">SHA256</a>]</td>
+    </tr>
+    <tr>
+      <th>spring5-velocity-support</th>
+      <td><a href="[preferred]/velocity/engine/2.5/spring5-velocity-support-2.5-sources.jar">spring5-velocity-support-2.5-sources.jar</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/spring5-velocity-support-2.5-sources.jar.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/spring5-velocity-support-2.5-sources.jar.sha256">SHA256</a>]</td>
     </tr>
   </tbody>
 </table>
@@ -195,9 +235,9 @@ Replace `velocity-engine-core` with `velocity-engine-scripting` to include the s
   <tbody>
     <tr>
       <th>velocity-engine-examples</th>
-      <td><a href="[preferred]/velocity/engine/2.4.1/velocity-engine-examples-2.4.1.zip">velocity-engine-examples.zip</a></td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-examples-2.4.1.zip.asc">PGP</a>]</td>
-      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.4.1/velocity-engine-examples-2.4.1.zip.sha256">SHA256</a>]</td>
+      <td><a href="[preferred]/velocity/engine/2.5/velocity-engine-examples-2.5-pkg.zip">velocity-engine-examples-pkg.zip</a></td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-examples-2.5-pkg.zip.asc">PGP</a>]</td>
+      <td>[<a href="https://www.apache.org/dist/velocity/engine/2.5/velocity-engine-examples-2.5-pkg.zip.sha256">SHA256</a>]</td>
     </tr>
   </tbody>
 </table>

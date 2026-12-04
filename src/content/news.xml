@@ -2,6 +2,37 @@
 
 <news xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://velocity.apache.org/NEWS/1.0.0" xsi:schemaLocation="http://velocity.apache.org/NEWS/1.0.0 http://velocity.apache.org/site/tools/velocity-site-news/xsd/news-1.0.0.xsd">
   <items>
+    <item id="engine25">
+        <date>2026-11-25</date>
+        <headline>Velocity Engine 2.5 released</headline>
+      <categories>
+        <category>velocity</category>
+        <category>engine</category>
+      </categories>
+      <text><![CDATA[
+        The Velocity developers are pleased to announce the release of Velocity Engine 2.5.
+
+        Main changes:
+
+        * The spring-velocity-support module now targets Spring 6.x / 7.x on Java 17. Applications on Spring 5.x / Java 8 must switch to the new spring5-velocity-support module.
+
+        * Secure introspector: a class listed in introspector.restrict.classes now also restricts the classes extending or implementing it, and the new introspector.restrict.methods property restricts single methods.
+
+        * The file, classpath, jar and URL resource loaders now refuse a resource name climbing above their root.
+
+        * #evaluate now honours the nesting depth limit set by directive.parse.max_depth.
+
+        * DataSourceResourceLoader no longer leaks connections.
+
+        * Lenient math (runtime.strict_math = false, still the default), hyphens in identifiers and mutable ranges are deprecated. The warnings are logged by default; runtime.deprecation.warn = false turns them off.
+
+        For a full list of changes, consult {{{https://velocity.apache.org/engine/2.5/changes.html}Velocity Engine 2.5 Changes section}} and {{{https://issues.apache.org/jira/secure/ReleaseNote.jspa?projectId=12310104&version=12355091}JIRA changelog}}.
+
+        For notes on upgrading, see {{{https://velocity.apache.org/engine/2.5/upgrading.html}Velocity Engine 2.5 Upgrading section}}.
+
+        Note for Velocity Tools users: Velocity Tools 3.1 is fully compatible with Velocity Engine 2.5.
+      ]]></text>
+    </item>
     <item id="engine241">
         <date>2024-10-14</date>
         <headline>Velocity Engine 2.4.1 released</headline>
@@ -22,7 +53,7 @@
 
         For notes on upgrading from Velocity 1.x, see {{{http://velocity.apache.org/engine/2.4.1/upgrading.html}Velocity Engine 2.4.1 Upgrading section}}.
 
-        Note for Velocity Tools users: Velocity Tools 3.1 is fully compatible with Velocity Engine 2.4.1.</p>
+        Note for Velocity Tools users: Velocity Tools 3.1 is fully compatible with Velocity Engine 2.4.1.
       ]]></text>
     </item>
     <item id="engine24">

@@ -10,7 +10,7 @@ You can check the [Velocity Template Language (VTL) reference](vtl-reference.htm
 
 The current stable release version is version 2.5.
 
-The release distribution is available as a combined source/binary distribution in `tar.gz` and `zip` formats, and can be downloaded through the [Apache Mirror system](/download.cgi).
+The release is published as a source archive and as one jar per module, each with its sources and javadoc. All are signed, and can be downloaded from the [download page](/download.cgi#velocity-engine-25).
 
 The Velocity Engine jars are also available through the [Central Maven repository](
 https://central.sonatype.com/search?q=velocity-engine).
