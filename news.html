@@ -162,7 +162,7 @@ h2:hover > .headerlink, h3:hover > .headerlink, h1:hover > .headerlink, h6:hover
 </ul>
 <h2 id="releases">Releases<a class="headerlink" href="#releases" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="/engine/2.4.1">Engine 2.4.1</a></li>
+<li><a href="/engine/2.5">Engine 2.5</a></li>
 <li><a href="/tools/3.1">Tools 3.1</a></li>
 </ul>
 <h2 id="development">Development<a class="headerlink" href="#development" title="Permanent link">&para;</a></h2>
@@ -232,6 +232,26 @@ h2:hover > .headerlink, h3:hover > .headerlink, h1:hover > .headerlink, h6:hover
 <h2 id="project-news">Project News<a class="headerlink" href="#project-news" title="Permanent link">&para;</a></h2>
 <p><div class="newsitem">
   <h3>
+    <a name="engine25">Velocity Engine 2.5 released</a>
+  </h3>
+  <div>
+    <p>
+      <b>Wednesday, 25 November 2026</b>
+    </p>
+    <p>The Velocity developers are pleased to announce the release of Velocity Engine 2.5.</p>
+    <p>Main changes:</p>
+    <p>* The spring-velocity-support module now targets Spring 6.x / 7.x on Java 17. Applications on Spring 5.x / Java 8 must switch to the new spring5-velocity-support module.</p>
+    <p>* Secure introspector: a class listed in introspector.restrict.classes now also restricts the classes extending or implementing it, and the new introspector.restrict.methods property restricts single methods.</p>
+    <p>* The file, classpath, jar and URL resource loaders now refuse a resource name climbing above their root.</p>
+    <p>* #evaluate now honours the nesting depth limit set by directive.parse.max_depth.</p>
+    <p>* DataSourceResourceLoader no longer leaks connections.</p>
+    <p>* Lenient math (runtime.strict_math = false, still the default), hyphens in identifiers and mutable ranges are deprecated. The warnings are logged by default; runtime.deprecation.warn = false turns them off.</p>
+    <p>For a full list of changes, consult <a href="https://velocity.apache.org/engine/2.5/changes.html">Velocity Engine 2.5 Changes section</a> and <a href="https://issues.apache.org/jira/secure/ReleaseNote.jspa?projectId=12310104&amp;version=12355091">JIRA changelog</a>.</p>
+    <p>For notes on upgrading, see <a href="https://velocity.apache.org/engine/2.5/upgrading.html">Velocity Engine 2.5 Upgrading section</a>.</p>
+    <p>Note for Velocity Tools users: Velocity Tools 3.1 is fully compatible with Velocity Engine 2.5.</p>
+  </div>
+</div><div class="newsitem">
+  <h3>
     <a name="engine241">Velocity Engine 2.4.1 released</a>
   </h3>
   <div>
@@ -244,7 +264,7 @@ h2:hover > .headerlink, h3:hover > .headerlink, h1:hover > .headerlink, h6:hover
     <p>* Macros defined in an inline VTL evaluation should be visible to embedded string literals.</p>
     <p>For a full list of changes, consult <a href="https://velocity.apache.org/engine/2.4.1/changes.html">Velocity Engine 2.4.1 Changes section</a> and <a href="https://issues.apache.org/jira/secure/ReleaseNote.jspa?projectId=12310104&amp;version=12355157">JIRA changelog</a>.</p>
     <p>For notes on upgrading from Velocity 1.x, see <a href="http://velocity.apache.org/engine/2.4.1/upgrading.html">Velocity Engine 2.4.1 Upgrading section</a>.</p>
-    <p>Note for Velocity Tools users: Velocity Tools 3.1 is fully compatible with Velocity Engine 2.4.1.&lt;/p&gt;</p>
+    <p>Note for Velocity Tools users: Velocity Tools 3.1 is fully compatible with Velocity Engine 2.4.1.</p>
   </div>
 </div><div class="newsitem">
   <h3>
