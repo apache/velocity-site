@@ -232,6 +232,23 @@ h2:hover > .headerlink, h3:hover > .headerlink, h1:hover > .headerlink, h6:hover
 <h2 id="project-news">Project News<a class="headerlink" href="#project-news" title="Permanent link">&para;</a></h2>
 <p><div class="newsitem">
   <h3>
+    <a name="CVE-2026-136121">Security Advisory for Velocity Engine - SecureUberspector lets templates read some system properties - CVE-2026-136121</a>
+  </h3>
+  <div>
+    <p>
+      <b>Saturday, 12 December 2026</b>
+    </p>
+    <p>PROBLEM:</p>
+    <p>Incomplete list of disallowed inputs in the SecureUberspector of Apache Velocity Engine 1.5 through 2.4.1 allows a template author to read JVM system properties via Integer.getInteger(), Long.getLong() and Boolean.getBoolean().</p>
+    <p>Applications that let untrusted users write templates are exposed even with the SecureUberspector enabled. Only values that these methods can parse are disclosed, and no code execution is possible this way.</p>
+    <p>This issue has been assigned <a href="https://www.cve.org/CVERecord?id=CVE-2026-136121">CVE-2026-136121</a>, with a low severity.</p>
+    <p>WORKAROUND:</p>
+    <p>Applications using Apache Velocity that allow untrusted users to write templates should upgrade to version 2.5, where the SecureUberspector refuses these three methods by default.</p>
+    <p>ACKNOWLEDGEMENTS:</p>
+    <p>This issue was reported independently by n0mi1k and by MopMonk-AI.</p>
+  </div>
+</div><div class="newsitem">
+  <h3>
     <a name="engine25">Velocity Engine 2.5 released</a>
   </h3>
   <div>
