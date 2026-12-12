@@ -4,7 +4,7 @@
   <items>
     <item id="CVE-2026-136121">
         <date>2026-12-12</date>
-        <headline>Security Advisory for Velocity Engine - SecureUberspector lets templates read system properties - CVE-2026-136121</headline>
+        <headline>Security Advisory for Velocity Engine - SecureUberspector lets templates read some system properties - CVE-2026-136121</headline>
         <categories>
             <category>velocity</category>
             <category>engine</category>
