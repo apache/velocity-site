@@ -93,7 +93,7 @@ Note that other kinds of escaping are sometimes required.  For example, in style
 Since a web application is running on a central server, that typically has multiple users and confidential resources, care must be taken to make certain that the web application is secure.  Most standard web security principles apply to a web application built with Velocity.  A few specific issues (such as system configuration, more on cross-site scripting, and method introspection) are written up in this article on [Building Secure Applications with Velocity](http://wiki.apache.org/velocity/BuildingSecureWebApplications). In particular, you may want to prevent template designers from including "dangerous" reflection-related methods by specifying the `SecureUberspector` to get/set properties and execute method calls.
 
     :::properties
-    runtime.introspector.uberspect.class = org.apache.velocity.util.introspection.SecureUberspector
+    introspector.uberspect.class = org.apache.velocity.util.introspection.SecureUberspector
 
 ### Logging
 
