@@ -46,6 +46,9 @@ The following tree gathers all configuration properties with their default value
     
     introspector. +-- conversion_handler. +-- class = org.apache.velocity.util.introspection.TypeConversionHandlerImpl
                   |                       +-- instance = *Java Object instance*
+                  +-- restrict. +-- classes = *classname*, *classname* ...
+                  |             +-- methods = *classname.method*, *classname.method* ...
+                  |             +-- packages = *package*, *package* ...
                   +-- uberspect.class = org.apache.velocity.util.introspection.UberspectImpl
     
     parser. +-- pool. +-- class = org.apache.velocity.runtime.ParserPoolImpl
@@ -406,6 +409,24 @@ Introspection is the process of mapping properties, methods and iterators of VTL
 
 **`introspector.conversion_handler.instance`** = *Java Object instance*
 > This configuration option is only taken into account by the default uberspector (UberspectImpl) and its subclasses (like SecureUberspector). It can be set to a living Java instance of an object implementing the interface [org.apache.velocity.util.introspection.TypeConversionHandler](apidocs/org/apache/velocity/util/introspection/TypeConversionHandler.html) or the deprecated (since 2.1) interface [org.apache.velocity.util.introspection.ConversionHandler](apidocs/org/apache/velocity/util/introspection/ConversionHandler.html).
+
+**`introspector.restrict.packages`** = *package*, *package* ...
+> Only read by the SecureUberspector. Method calls and property accesses are refused on the classes of these packages. Sub-packages are not included. Default: `java.lang.reflect`.
+
+**`introspector.restrict.classes`** = *classname*, *classname* ...
+> Only read by the SecureUberspector. Method calls and property accesses are refused on these classes, and on the classes extending or implementing them. `#foreach` does not iterate over their instances either. Default: `java.lang.Class`, `java.lang.ClassLoader`, `java.lang.Compiler`, `java.lang.InheritableThreadLocal`, `java.lang.Package`, `java.lang.Process`, `java.lang.ProcessBuilder`, `java.lang.Runtime`, `java.lang.RuntimePermission`, `java.lang.SecurityManager`, `java.lang.System`, `java.lang.Thread`, `java.lang.ThreadGroup`, `java.lang.ThreadLocal`, `java.net.Socket`, `javax.management.MBeanServer`, `javax.script.ScriptEngine`.
+>
+> Numbers, booleans and strings are never restricted by their class or their package: only `introspector.restrict.methods` applies to them.
+
+**`introspector.restrict.methods`** = *classname.method*, *classname.method* ...
+> (Since 2.5) Only read by the SecureUberspector. Each entry is a fully qualified class name followed by a method name. Calls to this method are refused on the class and on the classes extending or implementing it, whatever the arguments. Default: `org.apache.velocity.app.VelocityEngine.init`, `org.apache.velocity.app.VelocityEngine.reset`, `java.lang.Boolean.getBoolean`, `java.lang.Integer.getInteger`, `java.lang.Long.getLong`.
+
+These three lists restrict what a template writes: `$foo.bar()`, `$foo.bar`, `$foo[1]`. They do not restrict the methods Velocity calls by itself on the objects of the context:
+
+- `getAsString()`, `getAsNumber()`, `getAsBoolean()`, `isEmpty()`, `length()`, `size()`, `toString()`, `equals()`, `Renderable.render()`, and `Map.get()` for `$map.key`: called whatever the three lists say.
+- `iterator()`, `Map.values()` and the `Iterator` and `Enumeration` methods, called by `#foreach`: refused for a restricted class or package, but not by `introspector.restrict.methods`.
+
+To keep templates away from one of them, wrap the object before putting it in the context, or, for the iteration, override `SecureUberspector.getIterator()`.
 
 ## Context
 
