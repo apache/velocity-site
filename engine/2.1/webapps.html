@@ -298,7 +298,7 @@ providing a consistent way to mark up text.</li>
 <p>Note that other kinds of escaping are sometimes required.  For example, in style sheets the @ character needs to be escaped, and in Javascript strings the single apostrophe ' needs to be escaped.</p>
 <h3 id="securing-the-application">Securing the Application<a class="headerlink" href="#securing-the-application" title="Permanent link">&para;</a></h3>
 <p>Since a web application is running on a central server, that typically has multiple users and confidential resources, care must be taken to make certain that the web application is secure.  Most standard web security principles apply to a web application built with Velocity.  A few specific issues (such as system configuration, more on cross-site scripting, and method introspection) are written up in this article on <a href="http://wiki.apache.org/velocity/BuildingSecureWebApplications">Building Secure Applications with Velocity</a>. In particular, you may want to prevent template designers from including "dangerous" reflection-related methods by specifying the <code>SecureUberspector</code> to get/set properties and execute method calls.</p>
-<div class="codehilite"><pre><span class="na">runtime.introspector.uberspect.class</span> <span class="o">=</span> <span class="s">org.apache.velocity.util.introspection.SecureUberspector</span>
+<div class="codehilite"><pre><span class="na">introspector.uberspect.class</span> <span class="o">=</span> <span class="s">org.apache.velocity.util.introspection.SecureUberspector</span>
 </pre></div>
 
 

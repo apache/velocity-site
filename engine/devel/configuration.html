@@ -298,6 +298,9 @@ h2:hover > .headerlink, h3:hover > .headerlink, h1:hover > .headerlink, h6:hover
 
 <span class="na">introspector. +-- conversion_handler. +-- class</span> <span class="o">=</span> <span class="s">org.apache.velocity.util.introspection.TypeConversionHandlerImpl</span>
 <span class="na">              |                       +-- instance</span> <span class="o">=</span> <span class="s">*Java Object instance*</span>
+<span class="na">              +-- restrict. +-- classes</span> <span class="o">=</span> <span class="s">*classname*, *classname* ...</span>
+<span class="na">              |             +-- methods</span> <span class="o">=</span> <span class="s">*classname.method*, *classname.method* ...</span>
+<span class="na">              |             +-- packages</span> <span class="o">=</span> <span class="s">*package*, *package* ...</span>
 <span class="na">              +-- uberspect.class</span> <span class="o">=</span> <span class="s">org.apache.velocity.util.introspection.UberspectImpl</span>
 
 <span class="na">parser. +-- pool. +-- class</span> <span class="o">=</span> <span class="s">org.apache.velocity.runtime.ParserPoolImpl</span>
@@ -654,6 +657,25 @@ Defines the beginning and ending tags for an in-stream error message in the case
 <p><strong><code>introspector.conversion_handler.instance</code></strong> = <em>Java Object instance</em></p>
 <blockquote>
 <p>This configuration option is only taken into account by the default uberspector (UberspectImpl) and its subclasses (like SecureUberspector). It can be set to a living Java instance of an object implementing the interface <a href="apidocs/org/apache/velocity/util/introspection/TypeConversionHandler.html">org.apache.velocity.util.introspection.TypeConversionHandler</a> or the deprecated (since 2.1) interface <a href="apidocs/org/apache/velocity/util/introspection/ConversionHandler.html">org.apache.velocity.util.introspection.ConversionHandler</a>.</p>
+</blockquote>
+<p><strong><code>introspector.restrict.packages</code></strong> = <em>package</em>, <em>package</em> ...</p>
+<blockquote>
+<p>Only read by the SecureUberspector. Method calls and property accesses are refused on the classes of these packages. Sub-packages are not included. Default: <code>java.lang.reflect</code>.</p>
+</blockquote>
+<p><strong><code>introspector.restrict.classes</code></strong> = <em>classname</em>, <em>classname</em> ...</p>
+<blockquote>
+<p>Only read by the SecureUberspector. Method calls, iteration and property accesses are refused on these classes, and on the classes extending or implementing them.</p>
+<p>Default value: <code>java.lang.Class</code>, <code>java.lang.ClassLoader</code>, <code>java.lang.Compiler</code>, <code>java.lang.InheritableThreadLocal</code>, <code>java.lang.Package</code>, <code>java.lang.Process</code>, <code>java.lang.ProcessBuilder</code>, <code>java.lang.Runtime</code>, <code>java.lang.RuntimePermission</code>, <code>java.lang.SecurityManager</code>, <code>java.lang.System</code>, <code>java.lang.Thread</code>, <code>java.lang.ThreadGroup</code>, <code>java.lang.ThreadLocal</code>, <code>java.net.Socket</code>, <code>javax.management.MBeanServer</code>, <code>javax.script.ScriptEngine</code>.</p>
+<p>Numbers, booleans and strings are never restricted by their class or their package: only <code>introspector.restrict.methods</code> applies to them.</p>
+</blockquote>
+<p><strong><code>introspector.restrict.methods</code></strong> = <em>classname.method</em>, <em>classname.method</em> ...</p>
+<blockquote>
+<p>(Since 2.5) Only read by the SecureUberspector. Each entry is a fully qualified class name followed by a method name. Calls to this method are refused on the class and on the classes extending or implementing it, whatever the arguments.</p>
+<p>Default: <code>org.apache.velocity.app.VelocityEngine.init</code>, <code>org.apache.velocity.app.VelocityEngine.reset</code>, <code>java.lang.Boolean.getBoolean</code>, <code>java.lang.Integer.getInteger</code>, <code>java.lang.Long.getLong</code>.</p>
+<p>These three lists restrict what a template writes: <code>$foo.bar()</code>, <code>$foo.bar</code>, <code>$foo[1]</code>. They do not restrict the methods Velocity calls by itself on the objects of the context:</p>
+<ul>
+<li><code>getAsString()</code>, <code>getAsNumber()</code>, <code>getAsBoolean()</code>, <code>isEmpty()</code>, <code>length()</code>, <code>size()</code>, <code>toString()</code>, <code>equals()</code>, <code>Renderable.render()</code>, <code>Map.get()</code>, <code>iterator()</code>, <code>Map.values()</code> and the <code>Iterator</code> and <code>Enumeration</code> methods.</li>
+</ul>
 </blockquote>
 <h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
 <p><strong><code>context.self_reference_key = &lt;key name&gt;</code></strong></p>
