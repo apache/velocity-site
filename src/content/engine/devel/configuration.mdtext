@@ -423,11 +423,9 @@ Introspection is the process of mapping properties, methods and iterators of VTL
 **`introspector.restrict.methods`** = *classname.method*, *classname.method* ...
 > (Since 2.5) Only read by the SecureUberspector. Each entry is a fully qualified class name followed by a method name. Calls to this method are refused on the class and on the classes extending or implementing it, whatever the arguments.
 >
-> Default: `org.apache.velocity.app.VelocityEngine.init`, `org.apache.velocity.app.VelocityEngine.reset`, `java.lang.Boolean.getBoolean`, `java.lang.Integer.getInteger`, `java.lang.Long.getLong`.
+> Default value: `org.apache.velocity.app.VelocityEngine.init`, `org.apache.velocity.app.VelocityEngine.reset`, `java.lang.Boolean.getBoolean`, `java.lang.Integer.getInteger`, `java.lang.Long.getLong`.
 >
-> These three lists restrict what a template writes: `$foo.bar()`, `$foo.bar`, `$foo[1]`. They do not restrict the methods Velocity calls by itself on the objects of the context:
->
-> - `getAsString()`, `getAsNumber()`, `getAsBoolean()`, `isEmpty()`, `length()`, `size()`, `toString()`, `equals()`, `Renderable.render()`, `Map.get()`, `iterator()`, `Map.values()` and the `Iterator` and `Enumeration` methods.
+> This setting limits explicit template calls, it does not not restrict the methods Velocity calls by itself on the objects of the context: `getAsString()`, `getAsNumber()`, `getAsBoolean()`, `isEmpty()`, `length()`, `size()`, `toString()`, `equals()`, `Renderable.render()`, `Map.get()`, `iterator()`, `Map.values()` and the `Iterator` and `Enumeration` methods.
 
 ## Context
 
